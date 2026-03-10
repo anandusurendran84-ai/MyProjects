@@ -1,0 +1,8 @@
+$taskName = "DailyEDIBatTask"
+$batchFilePath = "C:\UFMS\EDI\EDI.bat"
+
+$action = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c $batchFilePath"
+
+$trigger = New-ScheduledTaskTrigger -Daily -At 12am
+
+Register-ScheduledTask -Action $action -Trigger $trigger -TaskName $taskName -Description "Runs a bat file daily at 12am" -Force
